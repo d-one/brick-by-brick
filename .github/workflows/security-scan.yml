@@ -1,0 +1,19 @@
+# D ONE security scan pilot (report-only). The scanners live in d-one/security-workflows.
+# Findings show in the job summary of each run. They do not block a merge.
+name: security-scan
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-scan-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  security-scan:
+    uses: d-one/security-workflows/.github/workflows/security-scan.yml@cfa8b70f41920a1976e5696d37268f45e9f7da94 # v0.1.0
