@@ -16,4 +16,4 @@ concurrency:
 
 jobs:
   security-scan:
-    uses: d-one/security-workflows/.github/workflows/security-scan.yml@238328d64c455220a700923364daaf1be8ff535b # v0.1.1
+    uses: d-one/security-workflows/.github/workflows/security-scan.yml@63554c5235eaa24185a2f4dd7e5c967e63d3d70c # v0.1.2
