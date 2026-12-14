@@ -1,5 +1,6 @@
-# D ONE security scan pilot (report-only). The scanners live in d-one/security-workflows.
-# Findings show in the job summary of each run. They do not block a merge.
+# D ONE security scan. The scanners live in d-one/security-workflows.
+# A secret, a new Semgrep ERROR finding, a missing dependabot.yml or a notebook with outputs
+# fails the run. Trivy and zizmor findings show in the job summary only (report-only).
 name: security-scan
 
 on:
@@ -16,4 +17,4 @@ concurrency:
 
 jobs:
   security-scan:
-    uses: d-one/security-workflows/.github/workflows/security-scan.yml@63554c5235eaa24185a2f4dd7e5c967e63d3d70c # v0.1.2
+    uses: d-one/security-workflows/.github/workflows/security-scan.yml@f1318feb22b13b8cbdc4ffb6081cc3e3d8011c4a # v0.1.3
