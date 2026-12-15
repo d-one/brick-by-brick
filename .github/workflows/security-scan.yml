@@ -1,0 +1,21 @@
+# D ONE security scan. The scanners live in d-one/security-workflows.
+# A secret, a new Semgrep ERROR finding, a missing dependabot.yml or a notebook with outputs
+# fails the run. Trivy, zizmor and the signed-commit check (@d-one.ai) show their findings
+# in the job summary only (report-only).
+name: security-scan
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-scan-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  security-scan:
+    uses: d-one/security-workflows/.github/workflows/security-scan.yml@4c6f971ddb7ab7cc81216b21583ee13310dd9466 # v0.1.4

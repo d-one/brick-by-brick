@@ -1,0 +1,12 @@
+# Dependabot version updates. Dependabot security updates are a repo setting, not part of this file.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
